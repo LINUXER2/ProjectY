@@ -11,7 +11,6 @@ buildscript {
     repositories {
         google()
         mavenCentral()
-        jcenter()
         maven {
             url 'https://repository.jboss.org/maven2'
             name 'Google'
@@ -19,14 +18,12 @@ buildscript {
         maven {
             url "https://repo.spring.io/release"
         }
-        maven {url 'https://maven.aliyun.com/repository/jcenter'}
-        maven {url 'https://maven.aliyun.com/repository/google'}
 
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:7.2.2'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.bytedance.tools.lancet:lancet-plugin-asm6:1.0.0'
+
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
@@ -36,7 +33,6 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        jcenter()
         maven {
             url 'https://repository.jboss.org/maven2'
             name 'Google'
@@ -44,8 +40,6 @@ allprojects {
         maven {
             url "https://repo.spring.io/release"
         }
-        maven {url 'https://maven.aliyun.com/repository/jcenter'}
-        maven {url 'https://maven.aliyun.com/repository/google'}
 
     }
 }
