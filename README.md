@@ -16,7 +16,7 @@
 | 异步 | Kotlin Coroutines（1.7.0）+ lifecycle-runtime-ktx |
 | 存储 | Room 2.6.1（协程查询）、MMKV |
 | 播放器 | GSYVideoPlayer 7.0.1、ExoPlayer (cn.jiajunhui:exoplayer) |
-| 混合开发 | Flutter add-to-app（个人主页，Flutter 3.32.8 / embedding v2） |
+| 混合开发 | Flutter add-to-app（个人主页，Flutter 3.32.8 / embedding v2，全工程共享单引擎） |
 | 构建 | AGP 8.2.2、Gradle 8.2，`config.gradle` 统一收敛 SDK 版本与依赖声明 |
 
 编译目标：compileSdk/targetSdk 34，minSdk 26，Java 8。
@@ -33,11 +33,12 @@ ProjectY
 │   ├── utils              # 工具集
 │   ├── res                # 公共资源
 │   ├── widgets            # 自定义控件
+│   ├── flutter-host       # Flutter 共享引擎宿主（全工程唯一依赖 :flutter 的模块）
 │   └── databases          # Room 数据库
 └── businessModule         # 业务模块
     ├── main               # 新闻主页（NewsApi、BusinessMainService）
     ├── video              # 视频流
-    ├── profile            # 个人主页（Flutter add-to-app，原生提供 ProfileActivity 宿主与 IProfileService 路由）
+    ├── profile            # 个人主页（Flutter 实现，原生提供 ProfileActivity 宿主与 IProfileService 路由）
     └── settings           # 设置页
 ```
 
@@ -72,12 +73,24 @@ cd businessModule/profile/flutter && fvm flutter pub get && cd ../../..
 ### 个人主页（Flutter add-to-app）
 
 - `businessModule/profile/flutter/` 是 `flutter create -t module` 产物，`settings.gradle` 通过它的
-  `.android/include_flutter.groovy` 注入 `:flutter` 库工程；`businessModule/profile` 本身仍是普通
-  Android library，内部由 `ProfileActivity` 承载 `ProfileFragment`（继承 `FlutterFragment`，复用缓存引擎）。
+  `.android/include_flutter.groovy` 注入 `:flutter` 库工程。全工程只有 `baseModule/flutter-host`
+  依赖 `:flutter`：`FlutterEngineHost` 负责创建/缓存唯一共享引擎，`FlutterHostFragment` 是各 Flutter
+  页面的宿主基类。业务模块（如 profile）只写一个空的 `ProfileFragment : FlutterHostFragment` 加一个
+  Activity，不再各自起引擎。
 - 入口在**设置页的「个人主页（Flutter）」按钮**，不是底部 Tab：`SettingFragment` 通过
   `ServiceManager.getService(SERVICE_BUSINESS_PROFILE)` 拿到 `IProfileService` 调 `openProfilePage()`，
   设置页不依赖 profile 模块；同一接口在页面可见时调 `prewarm()`，用首帧后的空闲时机预热引擎。
 - 数据通过 MethodChannel `com.jinn.projecty/profile`（`getProfile` / `getContents`）由原生提供，
-  Dart 侧不感知数据来源。
+  Dart 侧不感知数据来源。模块用 `FlutterEngineHost.registerBridge { ... }` 登记自己的 channel，
+  `ProfileService` 在构造函数里登记（应用启动期、引擎创建之前）——晚于 Dart 入口执行会得到
+  `MissingPluginException`。
+- 再加一个 Flutter 业务模块时：在同一个 Flutter module 里加 Dart 分包，新建的 Android 模块依赖
+  `:baseModule:flutter-host`、继承 `FlutterHostFragment`、登记自己的 channel。**不要**再开第二个
+  Flutter module——`.android/include_flutter.groovy` 把工程名写死成 `:flutter`，且一个引擎只能加载
+  一份 Dart 快照，第二个 module 必然要第二个引擎。
 - 固定使用 Flutter 3.32.8（见 `flutter/.fvmrc`）：3.35 的 Gradle 插件用到了 `filePermissions` 等
   Gradle 8.6+ API，与本工程 Gradle 8.2 / AGP 8.2.2 不兼容，升级 Flutter 需要连带升级 Gradle。
+- **debug 包刻意关掉 Impeller**（`baseModule/flutter-host/src/debug/AndroidManifest.xml`）：模拟器上
+  Impeller 走软件 OpenGLES，首帧要编译整套渲染管线，实测首次进入个人页主线程被占满约 7 秒
+  （`Skipped 411 frames`），回退 Skia 后同一操作 `Displayed +541ms`。release 不加这条，保持默认
+  Impeller；真机 release 的实际开销本仓库还没测过（release 未配签名，装不上设备）。

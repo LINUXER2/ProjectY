@@ -6,9 +6,5 @@
             android:name=".ProfileActivity"
             android:exported="false"
             android:label="个人主页" />
-
-        <meta-data
-            android:name="flutterEmbedding"
-            android:value="2" />
     </application>
 </manifest>

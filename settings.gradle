@@ -11,6 +11,7 @@ rootProject.name='ProjectY'
 include ':businessModule:settings'
 include ':baseModule:databases'
 include ':businessModule:profile'
+include ':baseModule:flutter-host'
 
 // Flutter add-to-app：把 businessModule/profile/flutter 作为 :flutter 库工程注入本次构建。
 // .android 是 flutter 生成产物且不入库，新克隆必须先执行一次 pub get 才能 Gradle 同步。

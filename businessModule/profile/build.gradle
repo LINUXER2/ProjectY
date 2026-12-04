@@ -35,14 +35,13 @@ android {
 }
 
 dependencies {
-    // :flutter 由 businessModule/profile/flutter 的 add-to-app module 注入
-    api project(':flutter')
+    // 引擎与 :flutter 依赖由 baseModule/flutter-host 统一持有，本模块只提供个人页业务
+    api project(path: ':baseModule:flutter-host')
 
     implementation rootProject.ext.dependencies.kotlin_core
     implementation rootProject.ext.dependencies.appcompat
     implementation rootProject.ext.dependencies.material
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-    implementation project(path: ':baseModule:utils')
     implementation project(path: ':frame-api')
     testImplementation 'junit:junit:4.+'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'

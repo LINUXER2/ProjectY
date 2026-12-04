@@ -1,22 +1,10 @@
 package com.jinn.projecty.profile
 
-import android.content.Context
-import io.flutter.embedding.android.FlutterFragment
+import com.jinn.projecty.flutterhost.FlutterHostFragment
 
 /**
- * 个人主页的宿主 Fragment，内容全部由 Flutter 渲染。
+ * 个人主页的宿主 Fragment，引擎与 Flutter 挂载逻辑见 [FlutterHostFragment]。
  *
- * 复用 [ProfileFlutterEngine.ENGINE_ID] 对应的缓存引擎：引擎创建成本远高于 Fragment，
- * 每次进入页面都重建引擎会有明显白屏等待。
+ * 数据桥接由 [com.jinn.projecty.profile.api.ProfileService] 在引擎创建前注册。
  */
-class ProfileFragment : FlutterFragment() {
-
-    override fun onAttach(context: Context) {
-        ProfileFlutterEngine.ensure(context.applicationContext)
-        super.onAttach(context)
-    }
-
-    override fun getCachedEngineId(): String = ProfileFlutterEngine.ENGINE_ID
-
-    override fun shouldDestroyEngineWithHost(): Boolean = false
-}
+class ProfileFragment : FlutterHostFragment()

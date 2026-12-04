@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        模拟器上 Impeller 走软件 OpenGLES，首帧要编译整套渲染管线，实测首次进入 Flutter 页面
+        主线程被占满约 7 秒（Skipped 411 frames）。debug 回退 Skia 后同路径 0.8 秒；
+        release 不写这条，保持 Flutter 默认的 Impeller。
+    -->
+    <application>
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
+    </application>
+</manifest>
