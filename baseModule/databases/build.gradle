@@ -6,6 +6,7 @@ plugins {
 apply from: "$rootProject.baseGradle"
 
 android {
+    namespace 'com.jinn.projecty.databases'
     compileSdkVersion rootProject.ext.defConfig.compileSdkVersion
     buildToolsVersion rootProject.ext.defConfig.buildToolsVersion
 
@@ -30,6 +31,9 @@ android {
     }
     kotlinOptions {
         jvmTarget = '1.8'
+    }
+    buildFeatures {
+        buildConfig = true
     }
 }
 

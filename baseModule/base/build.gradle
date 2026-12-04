@@ -1,6 +1,7 @@
 apply plugin: 'com.android.library'
 
 android {
+    namespace 'com.jinn.projecty.base'
     compileSdkVersion rootProject.ext.defConfig.compileSdkVersion
     buildToolsVersion rootProject.ext.defConfig.buildToolsVersion
     defaultConfig {

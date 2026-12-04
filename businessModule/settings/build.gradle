@@ -6,8 +6,9 @@ plugins {
 apply from: "$rootProject.baseGradle"
 
 android {
-    compileSdkVersion 32
-    buildToolsVersion "31.0.0"
+    namespace 'com.jinn.projecty.settings'
+    compileSdkVersion rootProject.ext.defConfig.compileSdkVersion
+    buildToolsVersion rootProject.ext.defConfig.buildToolsVersion
 
     defaultConfig {
         minSdkVersion rootProject.ext.defConfig.minSdkVersion
@@ -36,6 +37,10 @@ android {
     //开启ViewBinding
     viewBinding {
         enabled = true
+    }
+
+    buildFeatures {
+        aidl = true
     }
 }
 

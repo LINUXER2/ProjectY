@@ -8,7 +8,6 @@ apply from: "$rootProject.baseGradle"
 android {
     namespace 'com.jinn.projecty.main'
     compileSdkVersion rootProject.ext.defConfig.compileSdkVersion
-    buildToolsVersion rootProject.ext.defConfig.buildToolsVersion
 
     defaultConfig {
         minSdkVersion rootProject.ext.defConfig.minSdkVersion
@@ -37,6 +36,10 @@ android {
     //开启ViewBinding
     viewBinding {
         enabled = true
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 }
 

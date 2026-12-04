@@ -6,7 +6,6 @@ plugins {
 android {
     namespace 'com.jinn.projecty.video'
     compileSdkVersion rootProject.ext.defConfig.compileSdkVersion
-    buildToolsVersion rootProject.ext.defConfig.buildToolsVersion
 
     defaultConfig {
         minSdkVersion rootProject.ext.defConfig.minSdkVersion

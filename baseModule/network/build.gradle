@@ -4,6 +4,7 @@ plugins {
 }
 apply from: "$rootProject.baseGradle"
 android {
+    namespace 'com.jinn.projecty.network'
     compileSdkVersion rootProject.ext.defConfig.compileSdkVersion
     buildToolsVersion rootProject.ext.defConfig.buildToolsVersion
     defaultConfig {
@@ -19,6 +20,12 @@ android {
     compileOptions {
         sourceCompatibility  rootProject.ext.defConfig.sourceCompatibility
         targetCompatibility  rootProject.ext.defConfig.targetCompatibility
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {

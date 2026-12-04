@@ -194,20 +194,20 @@ class HorizontalProgress @JvmOverloads constructor(context: Context, attr:Attrib
     }
 
 
-    override fun onDraw(canvas: Canvas?) {
+    override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         //绘制灰色背景
-        canvas?.drawLine(paddingLeft.toFloat(),tipHeight+progressMarginTop.toFloat(),width.toFloat(),tipHeight+progressMarginTop.toFloat(),bgPaint!!)
+        canvas.drawLine(paddingLeft.toFloat(),tipHeight+progressMarginTop.toFloat(),width.toFloat(),tipHeight+progressMarginTop.toFloat(),bgPaint!!)
         //绘制进度条
-        canvas?.drawLine(paddingLeft.toFloat(),tipHeight+progressMarginTop.toFloat(),currentProgress,tipHeight+progressMarginTop.toFloat(),progressPaint!!)
+        canvas.drawLine(paddingLeft.toFloat(),tipHeight+progressMarginTop.toFloat(),currentProgress,tipHeight+progressMarginTop.toFloat(),progressPaint!!)
         //绘制提示圆角矩形
         rectF.set(moveDis,0f,tipWidth+moveDis,tipHeight.toFloat())
-        canvas?.drawRoundRect(rectF,roundRectRadius.toFloat(),roundRectRadius.toFloat(),tipPaint!!)
+        canvas.drawRoundRect(rectF,roundRectRadius.toFloat(),roundRectRadius.toFloat(),tipPaint!!)
         //绘制提示小三角
         path.moveTo(moveDis+tipWidth/2-triangleHeight,tipHeight.toFloat())
         path.lineTo(moveDis+tipWidth/2,tipHeight.toFloat()+triangleHeight)
         path.lineTo(moveDis+tipWidth/2+triangleHeight,tipHeight.toFloat())
-        canvas?.drawPath(path,tipPaint!!)
+        canvas.drawPath(path,tipPaint!!)
         path.reset()
         //绘制文本
         textRect.left = moveDis.toInt()
@@ -216,7 +216,7 @@ class HorizontalProgress @JvmOverloads constructor(context: Context, attr:Attrib
         textRect.bottom = tipHeight
         val fontMetrics:Paint.FontMetricsInt = textPaint!!.fontMetricsInt
         val baseLine = (textRect.bottom-fontMetrics.bottom+textRect.top-fontMetrics.top)/2
-        canvas?.drawText("$textString%", textRect.centerX().toFloat(), baseLine.toFloat(),textPaint!!)
+        canvas.drawText("$textString%", textRect.centerX().toFloat(), baseLine.toFloat(),textPaint!!)
     }
 
 

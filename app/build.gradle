@@ -1,6 +1,7 @@
 apply plugin: 'com.android.application'
 apply from: "$rootProject.baseGradle"
 android {
+    namespace 'com.jinn.projecty'
     compileSdkVersion rootProject.ext.defConfig.compileSdkVersion
     buildToolsVersion rootProject.ext.defConfig.buildToolsVersion
     defaultConfig {

@@ -72,7 +72,7 @@ class CustomView @JvmOverloads constructor(context:Context,attr:AttributeSet?=nu
         LogUtils.d(TAG,"getByteCount,densityDpi:$targetDensityDpi,rowBytes:$rowBytes,width:$width,height:$height,total1:$total1 KB ,total2=$total2 KB")
     }
 
-    override fun onDraw(canvas: Canvas?) {
+    override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         LogUtils.d(TAG,"onDraw")
         val shader1 = BitmapShader(mBitmap1,Shader.TileMode.CLAMP,Shader.TileMode.CLAMP)
@@ -80,7 +80,7 @@ class CustomView @JvmOverloads constructor(context:Context,attr:AttributeSet?=nu
         val composShader = ComposeShader(shader1,shader2,PorterDuff.Mode.SRC_OVER)      // 混合着色器，实际就是shader2将以什么样的方式绘制到shader1上
         paint.shader = composShader
         paint.style=Paint.Style.FILL
-        canvas?.drawRoundRect(0f,0f, mBitmap1.width.toFloat(), mBitmap1.height.toFloat(),20f,20f,paint)
+        canvas.drawRoundRect(0f,0f, mBitmap1.width.toFloat(), mBitmap1.height.toFloat(),20f,20f,paint)
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
