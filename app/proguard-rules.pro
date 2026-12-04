@@ -3,6 +3,7 @@
 -keep class com.jinn.projecty.network.NetWorkApplication { *; }
 -keep class com.jinn.projecty.api.MainAppService { *; }
 -keep class com.jinn.projecty.main.api.BusinessMainService { *; }
+-keep class com.jinn.projecty.profile.api.ProfileService { *; }
 
 # 模块通信接口
 -keep interface com.jinn.projecty.frameapi.interfaces.** { *; }

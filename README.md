@@ -16,7 +16,8 @@
 | 异步 | Kotlin Coroutines（1.7.0）+ lifecycle-runtime-ktx |
 | 存储 | Room 2.6.1（协程查询）、MMKV |
 | 播放器 | GSYVideoPlayer 7.0.1、ExoPlayer (cn.jiajunhui:exoplayer) |
-| 构建 | AGP 7.2.2、Gradle，`config.gradle` 统一收敛 SDK 版本与依赖声明 |
+| 混合开发 | Flutter add-to-app（个人主页，Flutter 3.32.8 / embedding v2） |
+| 构建 | AGP 8.2.2、Gradle 8.2，`config.gradle` 统一收敛 SDK 版本与依赖声明 |
 
 编译目标：compileSdk/targetSdk 34，minSdk 26，Java 8。
 
@@ -36,6 +37,7 @@ ProjectY
 └── businessModule         # 业务模块
     ├── main               # 新闻主页（NewsApi、BusinessMainService）
     ├── video              # 视频流
+    ├── profile            # 个人主页（Flutter add-to-app，原生提供 ProfileActivity 宿主与 IProfileService 路由）
     └── settings           # 设置页
 ```
 
@@ -59,7 +61,23 @@ ProjectY
 
 ```bash
 # 需要本地 Android SDK（local.properties 中指定 sdk.dir）
+# 首次克隆或切换 Flutter 版本后，先生成 :flutter 工程胶水（.android 不入库）
+# 必须用 fvm 且在该目录下执行：.fvmrc 锁 3.32.8，裸 flutter 可能是其它版本
+cd businessModule/profile/flutter && fvm flutter pub get && cd ../../..
 ./gradlew :app:assembleDebug
 ```
 
 仓库使用阿里云 Maven 镜像 + google()/mavenCentral()，无需额外私有源。
+
+### 个人主页（Flutter add-to-app）
+
+- `businessModule/profile/flutter/` 是 `flutter create -t module` 产物，`settings.gradle` 通过它的
+  `.android/include_flutter.groovy` 注入 `:flutter` 库工程；`businessModule/profile` 本身仍是普通
+  Android library，内部由 `ProfileActivity` 承载 `ProfileFragment`（继承 `FlutterFragment`，复用缓存引擎）。
+- 入口在**设置页的「个人主页（Flutter）」按钮**，不是底部 Tab：`SettingFragment` 通过
+  `ServiceManager.getService(SERVICE_BUSINESS_PROFILE)` 拿到 `IProfileService` 调 `openProfilePage()`，
+  设置页不依赖 profile 模块；同一接口在页面可见时调 `prewarm()`，用首帧后的空闲时机预热引擎。
+- 数据通过 MethodChannel `com.jinn.projecty/profile`（`getProfile` / `getContents`）由原生提供，
+  Dart 侧不感知数据来源。
+- 固定使用 Flutter 3.32.8（见 `flutter/.fvmrc`）：3.35 的 Gradle 插件用到了 `filePermissions` 等
+  Gradle 8.6+ API，与本工程 Gradle 8.2 / AGP 8.2.2 不兼容，升级 Flutter 需要连带升级 Gradle。

@@ -10,3 +10,15 @@ include ':app',
 rootProject.name='ProjectY'
 include ':businessModule:settings'
 include ':baseModule:databases'
+include ':businessModule:profile'
+
+// Flutter add-to-app：把 businessModule/profile/flutter 作为 :flutter 库工程注入本次构建。
+// .android 是 flutter 生成产物且不入库，新克隆必须先执行一次 pub get 才能 Gradle 同步。
+def flutterBootstrap = new File(settingsDir, 'businessModule/profile/flutter/.android/include_flutter.groovy')
+if (!flutterBootstrap.exists()) {
+    throw new GradleException("未找到 ${flutterBootstrap}\n" +
+            "个人主页模块需要先初始化 Flutter 产物：cd businessModule/profile/flutter && fvm flutter pub get")
+}
+// setBinding 会覆盖 settings 脚本的 binding，因此这两行必须留在文件末尾。
+setBinding(new Binding([gradle: this]))
+evaluate(flutterBootstrap)

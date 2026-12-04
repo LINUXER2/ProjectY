@@ -49,5 +49,6 @@ dependencies {
     implementation project(path: ':baseModule:base')
     implementation project(path: ':baseModule:utils')
     implementation project(path: ':businessModule:main')
+    implementation project(path: ':businessModule:profile')
     implementation 'androidx.profileinstaller:profileinstaller:1.3.1'
 }

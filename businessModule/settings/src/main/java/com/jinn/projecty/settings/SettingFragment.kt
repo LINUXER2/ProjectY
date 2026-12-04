@@ -5,6 +5,8 @@ import android.view.View
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.jinn.projecty.base.BaseFragment
+import com.jinn.projecty.frameapi.service.IProfileService
+import com.jinn.projecty.frameapi.service.ServiceManager
 import com.jinn.projecty.settings.client.AidlClientManager
 import com.jinn.projecty.settings.client.MessengerClientManager
 import com.jinn.projecty.settings.databinding.SettingFragmentBinding
@@ -65,9 +67,21 @@ class SettingFragment : BaseFragment<SettingViewModel>(), CoroutineScope by Main
             this.activity?.let { it1 -> mViewModel.getRemoteView(it1) }
         }
 
+        mViewBinding.button8.onClick {
+            profileService()?.openProfilePage(requireContext())
+        }
+
         mViewModel.getListLiveData().observe(viewLifecycleOwner) {
             LogUtils.d(TAG, "get data from server:${it.size}")
         }
+
+        //入口可见时预热 Flutter 引擎，点击后直接进入已就绪的个人主页
+        profileService()?.prewarm(requireContext())
+    }
+
+    /** 个人主页在 businessModule/profile，经 ServiceManager 路由，设置页不直接依赖该模块。 */
+    private fun profileService(): IProfileService? {
+        return ServiceManager.getInstance().getService(ServiceManager.SERVICE_BUSINESS_PROFILE)
     }
 
     override fun onBindViewModelFactory(): ViewModelProvider.Factory? {
